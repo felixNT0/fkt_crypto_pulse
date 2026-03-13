@@ -1,0 +1,44 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-bg-dark text-text-main min-h-screen;
+    background-image: 
+      radial-gradient(at 0% 0%, hsla(153, 60%, 10%, 1) 0, transparent 50%), 
+      radial-gradient(at 50% 0%, hsla(210, 27%, 20%, 1) 0, transparent 50%), 
+      radial-gradient(at 100% 0%, hsla(153, 60%, 15%, 1) 0, transparent 50%);
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10 rounded-[20px] transition-all duration-300 hover:border-white/20 hover:-translate-y-0.5;
+  }
+
+  .btn-primary {
+    @apply bg-gradient-to-br from-primary to-accent text-white border-none py-3 px-6 rounded-xl cursor-pointer font-semibold transition-all duration-300 hover:brightness-110 hover:shadow-[0_8px_20px_rgba(99,102,241,0.3)] hover:scale-[1.02] active:scale-[0.98] disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .glass-input {
+    @apply bg-white/[0.03] border border-white/10 rounded-xl px-4 py-3 text-text-main outline-none transition-all duration-200 focus:bg-white/[0.05] focus:border-primary focus:ring-4 focus:ring-primary/10;
+  }
+
+  .nav-item {
+    @apply flex items-center gap-3 px-4 py-3 no-underline text-text-dim rounded-xl transition-all hover:bg-white/5 hover:text-white font-medium;
+  }
+
+  .nav-item.active {
+    @apply bg-primary/15 text-primary border border-primary/20;
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
